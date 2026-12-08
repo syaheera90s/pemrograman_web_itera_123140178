@@ -37,9 +37,4 @@ npm test
 ```
 
 ## Dokumentasi & Screenshot
-
-> Jalankan aplikasi melalui **Live Server**, lalu simpan hasil tangkapan layar antarmuka ke `screenshotshalaman-koleksi.png` agar tampil di bawah ini.
-
-```markdown
-![Preview Personal Dashboard](screenshotshalaman-koleksi.png)
-```
+<img width="1519" height="1027" alt="screenshotshalaman-koleksi" src="https://github.com/user-attachments/assets/0e8512ad-814a-4c24-9c11-89050173336a" />
