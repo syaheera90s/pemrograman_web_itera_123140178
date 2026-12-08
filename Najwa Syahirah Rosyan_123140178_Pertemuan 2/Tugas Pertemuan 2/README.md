@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Deskripsi Aplikasi & Fitur
+## Deskripsi Aplikasi & Fitur
 
 **Personal Dashboard Mahasiswa** adalah aplikasi web interaktif untuk membantu mahasiswa mengelola agenda harian (tugas kuliah, jadwal kuliah, catatan cepat, dan kegiatan organisasi) yang terintegrasi dengan data real-time dari API publik.
 
@@ -30,40 +30,13 @@
 
 ---
 
-## 2. Struktur Folder
-
-```text
-Tugas Pertemuan 2/
-├── index.html
-├── README.md
-├── css/
-│   └── style.css
-├── screenshots/
-│   └── .gitkeep
-└── js/
-    ├── main.js
-    ├── app/
-    │   └── DashboardApp.js
-    ├── models/
-    │   └── TaskItem.js
-    └── services/
-        └── apiService.js
-```
-
----
-
-## 3. Cara Menjalankan
+## Cara Menjalankan
 
 1. Buka folder `Tugas Pertemuan 2` di **Visual Studio Code**.
 2. Klik kanan file `index.html` lalu pilih **Open with Live Server** (wajib menggunakan Live Server karena aplikasi memakai `<script type="module">` yang akan diblokir CORS jika dibuka via `file://`).
 
 ---
 
-## 4. Screenshot Antarmuka Aplikasi
+## Screenshot Antarmuka Aplikasi
+<img width="1915" height="1028" alt="screenshotsdashboard-preview" src="https://github.com/user-attachments/assets/5389c04e-d76c-4dd3-88a2-b7d1f40f279b" />
 
-> Jalankan aplikasi melalui **Live Server**, lalu simpan hasil tangkapan layar antarmuka ke `screenshotsdashboard-preview.png` agar tampil di bawah ini.
-
-```markdown
-![Preview Personal Dashboard](screenshots
-dashboard-preview.png)
-```
