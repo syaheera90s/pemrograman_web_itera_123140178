@@ -28,18 +28,7 @@ python main.py
 ```
 
 ## Screenshot Output
-*(screenshot)*
+<img width="1074" height="721" alt="image" src="https://github.com/user-attachments/assets/e7486aff-3a94-475d-99bd-13189c7c6899" />
+<img width="1084" height="613" alt="image" src="https://github.com/user-attachments/assets/66d42903-e7ed-43fa-b81e-ef3e11e85841" />
 
-```text
-=== Menambahkan Koleksi ===
-[+] Item 'Clean Code' (ID: B001) berhasil ditambahkan.
-[+] Item 'Python Crash Course' (ID: B002) berhasil ditambahkan.
-[+] Item 'National Geographic Indonesia' (ID: M001) berhasil ditambahkan.
-[+] Item 'Tempo Teknologi' (ID: M002) berhasil ditambahkan.
 
-=== Katalog Item Tersedia di Perpustakaan Teknik Informatika ITERA ===
-1. [Buku] B001 | Clean Code (2008) - Penulis: Robert C. Martin, 464 hal | Status: Tersedia
-2. [Buku] B002 | Python Crash Course (2019) - Penulis: Eric Matthes, 544 hal | Status: Tersedia
-3. [Majalah] M001 | National Geographic Indonesia (2025) - Edisi: Edisi Maret, Penerbit: Kompas Gramedia | Status: Tersedia
-4. [Majalah] M002 | Tempo Teknologi (2026) - Edisi: Edisi Khusus AI, Penerbit: Tempo Media | Status: Tersedia
-```
