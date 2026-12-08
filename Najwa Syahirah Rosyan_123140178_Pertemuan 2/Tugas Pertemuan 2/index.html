@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Dashboard Mahasiswa — Tugas Pertemuan 2</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-700 to-indigo-700 text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-blue-200 font-semibold">
+          Personal Dashboard Mahasiswa · PAW Pertemuan 02
+        </p>
+        <h1 id="greetingTitle" class="text-2xl md:text-3xl font-bold mt-1">
+          Selamat Datang, Najwa!
+        </h1>
+        <p class="text-sm text-blue-100 mt-1">
+          Najwa Syahirah Rosyan (123140178) · Teknik Informatika ITERA
+        </p>
+      </div>
+      <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-3 text-right">
+        <div id="clockDisplay" class="text-2xl font-mono font-bold tracking-wider">--:--:--</div>
+        <div id="dateDisplay" class="text-xs text-blue-100 mt-0.5">Memuat tanggal...</div>
+      </div>
+    </header>
+
+    <!-- Widgets API Asinkron: Cuaca ITERA & Kutipan Harian -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Widget Cuaca Open-Meteo -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-slate-700 text-sm uppercase tracking-wide">
+            Cuaca Kampus ITERA
+          </h2>
+          <button
+            id="refreshWeatherBtn"
+            class="text-xs px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 hover:bg-blue-100 font-medium transition"
+          >
+            Refresh
+          </button>
+        </div>
+        <div id="weatherWidget" class="text-sm text-slate-500">
+          Memuat data cuaca real-time...
+        </div>
+      </div>
+
+      <!-- Widget Kutipan Harian DummyJSON -->
+      <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-slate-700 text-sm uppercase tracking-wide">
+            Inspirasi Harian
+          </h2>
+          <button
+            id="refreshQuoteBtn"
+            class="text-xs px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-medium transition"
+          >
+            Kutipan Baru
+          </button>
+        </div>
+        <div id="quoteWidget" class="text-sm text-slate-500">
+          Memuat kutipan motivasi...
+        </div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Statistik -->
+    <section id="statsSection" class="grid grid-cols-3 gap-4">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 text-center">
+        <p class="text-xs text-slate-500 uppercase font-semibold">Total Agenda</p>
+        <p id="statTotal" class="text-2xl font-bold text-slate-800 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 text-center">
+        <p class="text-xs text-slate-500 uppercase font-semibold">Aktif</p>
+        <p id="statActive" class="text-2xl font-bold text-amber-600 mt-1">0</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 text-center">
+        <p class="text-xs text-slate-500 uppercase font-semibold">Selesai</p>
+        <p id="statCompleted" class="text-2xl font-bold text-emerald-600 mt-1">0</p>
+      </div>
+    </section>
+
+    <!-- Form Tambah Tugas / Jadwal / Catatan -->
+    <section class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+      <h2 class="font-bold text-slate-800 text-base mb-4">
+        Tambah Tugas, Jadwal, atau Catatan Baru
+      </h2>
+      <form id="taskForm" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5">
+          <label for="taskTitle" class="block text-xs font-medium text-slate-600 mb-1">
+            Judul *
+          </label>
+          <input
+            id="taskTitle"
+            type="text"
+            required
+            placeholder="Contoh: Kerjakan Modul 3 React"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div class="md:col-span-3">
+          <label for="taskCategory" class="block text-xs font-medium text-slate-600 mb-1">
+            Kategori
+          </label>
+          <select
+            id="taskCategory"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          >
+            <option value="Tugas Kuliah">Tugas Kuliah</option>
+            <option value="Jadwal Kuliah">Jadwal Kuliah</option>
+            <option value="Catatan">Catatan</option>
+            <option value="Organisasi">Organisasi</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="taskPriority" class="block text-xs font-medium text-slate-600 mb-1">
+            Prioritas
+          </label>
+          <select
+            id="taskPriority"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          >
+            <option value="Tinggi">Tinggi</option>
+            <option value="Sedang" selected>Sedang</option>
+            <option value="Rendah">Rendah</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="taskDueDate" class="block text-xs font-medium text-slate-600 mb-1">
+            Tenggat / Tanggal
+          </label>
+          <input
+            id="taskDueDate"
+            type="date"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div class="md:col-span-10">
+          <label for="taskNotes" class="block text-xs font-medium text-slate-600 mb-1">
+            Catatan Singkat (Opsional)
+          </label>
+          <input
+            id="taskNotes"
+            type="text"
+            placeholder="Detail tambahan, ruang kelas, atau link referensi..."
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        <div class="md:col-span-2 flex items-end">
+          <button
+            type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg text-sm transition"
+          >
+            + Tambah
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Toolbar Filter & Daftar Item -->
+    <section class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <input
+            id="filterSearch"
+            type="text"
+            placeholder="Cari tugas atau catatan..."
+            class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-56"
+          />
+          <select
+            id="filterCategory"
+            class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white"
+          >
+            <option value="Semua">Semua Kategori</option>
+            <option value="Tugas Kuliah">Tugas Kuliah</option>
+            <option value="Jadwal Kuliah">Jadwal Kuliah</option>
+            <option value="Catatan">Catatan</option>
+            <option value="Organisasi">Organisasi</option>
+          </select>
+          <select
+            id="filterStatus"
+            class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white"
+          >
+            <option value="Semua">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="importTodosBtn"
+            class="px-3 py-1.5 text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition"
+          >
+            Impor Contoh API
+          </button>
+          <button
+            id="clearCompletedBtn"
+            class="px-3 py-1.5 text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 rounded-lg hover:bg-rose-100 transition"
+          >
+            Hapus yang Selesai
+          </button>
+        </div>
+      </div>
+
+      <div id="statusToast" class="hidden text-xs px-3 py-2 rounded-lg"></div>
+
+      <div id="taskList" class="space-y-3">
+        <!-- Daftar TaskItem dirender secara dinamis di sini -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal Edit Item -->
+  <div
+    id="editModal"
+    class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50"
+  >
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-800">Edit Agenda / Catatan</h3>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-slate-700 text-xl leading-none">
+          &times;
+        </button>
+      </div>
+
+      <form id="editForm" class="space-y-3">
+        <input id="editId" type="hidden" />
+        <div>
+          <label for="editTitle" class="block text-xs font-medium text-slate-600 mb-1">Judul</label>
+          <input
+            id="editTitle"
+            type="text"
+            required
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editCategory" class="block text-xs font-medium text-slate-600 mb-1">Kategori</label>
+            <select
+              id="editCategory"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+            >
+              <option value="Tugas Kuliah">Tugas Kuliah</option>
+              <option value="Jadwal Kuliah">Jadwal Kuliah</option>
+              <option value="Catatan">Catatan</option>
+              <option value="Organisasi">Organisasi</option>
+            </select>
+          </div>
+          <div>
+            <label for="editPriority" class="block text-xs font-medium text-slate-600 mb-1">Prioritas</label>
+            <select
+              id="editPriority"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white"
+            >
+              <option value="Tinggi">Tinggi</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Rendah">Rendah</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="editDueDate" class="block text-xs font-medium text-slate-600 mb-1">Tenggat</label>
+          <input
+            id="editDueDate"
+            type="date"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+          />
+        </div>
+        <div>
+          <label for="editNotes" class="block text-xs font-medium text-slate-600 mb-1">Catatan</label>
+          <textarea
+            id="editNotes"
+            rows="2"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
+          ></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="cancelEditBtn"
+            class="px-4 py-2 text-sm rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 text-sm rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+          >
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
