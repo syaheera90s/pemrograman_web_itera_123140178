@@ -1,10 +1,10 @@
-# Tugas Praktikum Pertemuan 6 — Pyramid Framework (CRUD Mahasiswa & Matakuliah)
+# Tugas Praktikum Pertemuan 6 — Pyramid Framework 
 
 ## Identitas Mahasiswa
 **Nama Lengkap:** Najwa Syahirah Rosyan
 **NIM:** 123140178
 - **Mata Kuliah**: Praktikum Pengembangan Aplikasi Web (PAW)
-- **Pertemuan**:  05 - Python OOP
+- **Pertemuan**:  06 - Pyramid Framework
 - **Repository**: `pemrograman_web_itera_123140178`
 
 
