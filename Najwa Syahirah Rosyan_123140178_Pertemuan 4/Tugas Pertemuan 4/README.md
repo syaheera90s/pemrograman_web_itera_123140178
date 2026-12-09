@@ -46,10 +46,13 @@ Pastikan Anda berada di dalam direktori `Tugas Pertemuan 4`, lalu jalankan perin
 ## Screenshot Bukti Eksekusi Program
 
 ### Soal 1 (`tugas1_bmi.py`)
-*(screenshot)*
+<img width="602" height="242" alt="image" src="https://github.com/user-attachments/assets/226d2371-dea7-4839-91d4-1f6053629654" />
+
 
 ### Soal 2 (`tugas2_nilai_mahasiswa.py`)
-*(screenshot)*
+<img width="880" height="678" alt="image" src="https://github.com/user-attachments/assets/474cfdf7-b8ed-4c12-ac26-065654cc197a" />
+
 
 ### Soal 3 (`main.py`)
-*(screenshot)*
+<img width="545" height="485" alt="Screenshot 2026-12-09 053902" src="https://github.com/user-attachments/assets/c2849699-14a0-45c3-955d-9a0a4d3cf945" />
+
